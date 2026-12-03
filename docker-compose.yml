@@ -3,7 +3,14 @@ name: janus
 
 services:
   genesis:
-    image: qrledger/qrysm:qrl-genesis-generator-latest
+    # Built by script 05 from the pinned generator. The moving public tag
+    # now expects 64-byte accounts. This chain uses 20-byte accounts.
+    image: janus-genesis:pinned
+    build:
+      context: ./src/qrl-genesis-generator
+      args:
+        QRYSM_GIT_REPO: ${QRYSM_GIT_REPO:?set QRYSM_GIT_REPO}
+        QRYSM_GIT_REF: ${QRYSM_GIT_REF:?set QRYSM_GIT_REF}
     profiles: ["genesis"]
     user: "${JANUS_UID:?set JANUS_UID}:${JANUS_GID:?set JANUS_GID}"
     command: ["all"]
