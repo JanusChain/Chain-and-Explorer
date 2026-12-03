@@ -1,12 +1,32 @@
 (function () {
-  var toggle = document.querySelector("[data-nav-toggle]");
-  var pill = document.querySelector("[data-nav-pill]");
-  if (toggle && pill) {
-    toggle.addEventListener("click", function () {
-      var open = pill.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  var themeButton = document.querySelector("[data-theme-toggle]");
+  function paintTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("janus-theme", theme); } catch (e) {}
+    if (themeButton) themeButton.setAttribute("aria-label", theme === "light" ? "Switch to dark" : "Switch to light");
+  }
+  if (themeButton) {
+    paintTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    themeButton.addEventListener("click", function () {
+      paintTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
     });
   }
+
+  var toggle = document.querySelector("[data-nav-toggle]");
+  var pill = document.querySelector("[data-nav-pill]");
+  function setMenu(open) {
+    if (!pill) return;
+    pill.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (toggle && pill) {
+    toggle.addEventListener("click", function () {
+      setMenu(!pill.classList.contains("is-open"));
+    });
+  }
+  var scrim = document.querySelector("[data-nav-scrim]");
+  if (scrim) scrim.addEventListener("click", function () { setMenu(false); });
 
   document.querySelectorAll("[data-search]").forEach(function (form) {
     form.addEventListener("submit", function (event) {

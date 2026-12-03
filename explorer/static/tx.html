@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("janus-theme");
+      document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
@@ -8,47 +16,66 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/explorer.css">
 </head>
 <body data-page="tx">
   <a class="skip" href="#content">Skip to content</a>
-  <div class="glow glow-a" aria-hidden="true"></div>
-  <div class="glow glow-b" aria-hidden="true"></div>
+  <div class="nav-scrim" data-nav-scrim></div>
   <header class="top">
-    <div class="nav-pill" data-nav-pill>
-      <a class="brand" href="/" aria-label="Janus explorer">
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
-        JANUS
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
-      <nav class="nav-links" id="site-nav"><a href="/">Blocks</a><a href="/validators">Validators</a><a href="/holders">Holders</a><a href="/faucet">Faucet</a><a href="/apply">Apply</a><a href="/dashboard">Wallet</a><a href="/workshop">Contracts</a><a href="/mine">Ergon</a></nav>
-      <span class="nav-accent">Chain 36530</span>
+    <div class="nav-shell" data-nav-pill>
+      <div class="nav-bar">
+        <a class="brand" href="/" aria-label="Janus explorer"><img src="/assets/favicon.svg" alt="" width="32" height="32"><span>Janus</span></a>
+        <form class="search header-search" data-search>
+          <input name="q" type="search" placeholder="Search by block, hash, or JAN address" aria-label="Search the chain" autocomplete="off">
+          <button class="btn solid" type="submit">Search</button>
+        </form>
+        <div class="nav-actions">
+          <nav class="bar-links" aria-label="Primary"><a href="/">Blocks</a><a href="/validators">Validators</a><a href="/holders">Holders</a><a href="/faucet">Faucet</a><a href="/apply">Apply</a><a href="/dashboard">Wallet</a><a href="/workshop">Contracts</a><a href="/mine">Ergon</a></nav>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 3.2A8.2 8.2 0 1 0 20.8 14 6.4 6.4 0 0 1 16 3.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-menu">
+            <span class="nav-bars" aria-hidden="true"><i></i><i></i></span>
+            <span class="nav-words"><span>Menu</span><span>Close</span></span>
+          </button>
+        </div>
+      </div>
+      <div class="nav-panel" id="site-menu">
+        <div class="nav-panel-inner">
+          <nav class="nav-links" aria-label="Main"><div class="nav-group"><p>Chain</p><a href="/"><strong>Blocks</strong><span>The chain, as the node tells it.</span></a><a href="/validators"><strong>Validators</strong><span>Who may propose.</span></a><a href="/holders"><strong>Holders</strong><span>Addresses with a balance.</span></a><a href="/apply"><strong>Apply</strong><span>Ask for a yes or no.</span></a></div><div class="nav-group"><p>Try</p><a href="/faucet"><strong>Faucet</strong><span>Test coins, and the balance left.</span></a><a href="/dashboard"><strong>Wallet</strong><span>A spending account in this browser.</span></a><a href="/workshop"><strong>Contracts</strong><span>Compile here. Deploy from the wallet.</span></a><a href="/mine"><strong>Ergon</strong><span>Search the ergon. No signature.</span></a></div><div class="nav-group"><p>Site</p><a href="https://januschain.xyz" rel="noopener noreferrer"><strong>Janus</strong><span>The public site.</span></a><a href="https://januschain.xyz/protocol" rel="noopener noreferrer"><strong>Protocol</strong><span>Slots, stake, and the two keys.</span></a></div></nav>
+        </div>
+      </div>
     </div>
+    <div class="netbar"><div class="wrap netbar-inner"><span class="pill"><i></i>Janus testnet</span><span>Chain 36530</span></div></div>
   </header>
-  <main id="content" class="detail">
+  <div class="art-band"><img src="/assets/art/janus-network.jpg" alt=""></div>
+<main id="content" class="detail">
     <div class="wrap">
       <p class="crumbs"><a href="/">Blocks</a> · Transaction</p>
       <h1 data-title>Transaction</h1>
-      <figure class="plate"><img src="/assets/art/janus-token.jpg" alt="A gold and silver chamber"></figure>
-        <form class="search" data-search>
-        <input name="q" type="search" placeholder="Block number, hash, or JAN address" aria-label="Search the chain" autocomplete="off">
-        <button class="btn solid" type="submit">Look up</button>
-      </form>
       <p class="note" data-banner hidden></p>
       <p class="note bad" data-error hidden></p>
       <div class="stack" style="margin-top: 22px">
-        <div data-kv></div>
+        <section class="sheet"><div class="sheet-head"><h2>Overview</h2></div><section class="sheet"><div class="sheet-head"><h2>Overview</h2></div><div data-kv></div></section></section>
         <div data-extra></div>
       </div>
     </div>
   </main>
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>Janus explorer. It reads the node. It does not hold keys.</span>
-      <span>Signature length is what the node returned.</span>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="Janus explorer"><img src="/assets/favicon.svg" alt="" width="32" height="32"><span>Janus</span></a>
+        <p>The explorer reads the node. It does not hold keys.</p>
+      </div>
+      <div><p>Chain</p><a href="/">Blocks</a><a href="/validators">Validators</a><a href="/holders">Holders</a><a href="/apply">Apply</a></div>
+      <div><p>Try</p><a href="/faucet">Faucet</a><a href="/dashboard">Wallet</a><a href="/workshop">Contracts</a><a href="/mine">Ergon</a></div>
+      <div>
+        <p>Site</p>
+        <a href="https://januschain.xyz" rel="noopener noreferrer">Janus</a>
+        <a href="https://januschain.xyz/protocol" rel="noopener noreferrer">Protocol</a>
+      </div>
     </div>
   </footer>
-  <script src="/js/explorer.js"></script>
+
+<script src="/js/explorer.js"></script>
 </body>
 </html>
