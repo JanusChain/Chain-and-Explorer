@@ -1,0 +1,27 @@
+[Unit]
+Description=Janus testnet faucet signer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=faucet
+Group=faucet
+WorkingDirectory=/opt/janus/faucet
+Environment=FAUCET_HOST=127.0.0.1
+Environment=FAUCET_PORT=8790
+Environment=FAUCET_SEED=/opt/janus/faucet/secrets/seed
+Environment=FAUCET_ADDRESS=/opt/janus/faucet/address
+Environment=FAUCET_DATA=/opt/janus/faucet/data
+Environment=JANUS_RPC=http://127.0.0.1:8545
+ExecStart=/usr/bin/node /opt/janus/explorer/faucet/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/janus/faucet
+
+[Install]
+WantedBy=multi-user.target

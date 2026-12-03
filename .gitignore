@@ -7,3 +7,4 @@ src/
 .venv/
 __pycache__/
 explorer/data/
+explorer/faucet/node_modules/

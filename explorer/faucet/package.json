@@ -1,0 +1,19 @@
+{
+  "name": "janus-faucet",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:wallet": "esbuild wallet-client.js --bundle --format=iife --platform=browser --outfile=../static/js/wallet.js --minify --legal-comments=eof",
+    "test": "node --test policy.test.mjs"
+  },
+  "dependencies": {
+    "@theqrl/web3-qrl-accounts": "0.5.0",
+    "events": "^3.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}
