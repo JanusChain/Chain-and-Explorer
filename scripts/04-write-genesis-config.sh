@@ -43,6 +43,8 @@ export LIGHT_KDF_ENABLED=true
 export KEYSTORE_PASSWORD='${password}'
 export EL_AND_CL_MNEMONIC='${mnemonic}'
 export WITHDRAWAL_ADDRESS=${generator_address}
+# The genesis tool's own default is 64 bytes. This chain's accounts are 20 bytes.
+export DEPOSIT_CONTRACT_ADDRESS=Q4242424242424242424242424242424242424242
 export EL_PREMINE_ADDRS='{"${generator_address}": {"balance": "${GENESIS_SUPPLY_QRL}"}}'
 export ADDITIONAL_PRELOADED_CONTRACTS='{}'
 export EXECUTION_FOLLOW_DISTANCE=1
