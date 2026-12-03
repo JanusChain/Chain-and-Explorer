@@ -1,0 +1,9 @@
+.env
+config/values.env
+config/p2p.env
+secrets/
+output/
+src/
+.venv/
+__pycache__/
+explorer/data/

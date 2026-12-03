@@ -1,0 +1,16 @@
+---
+description: Janus chain and explorer repository
+alwaysApply: true
+---
+
+# This repository
+
+Remote: https://github.com/JanusChain/Chain-and-Explorer
+
+Chain id 36530. Coin JANUS, symbol JAN. Address label JAN plus 40 hex characters.
+
+Do not commit this tree into another repository. Do not put the main site in this repo.
+
+Public pages must pass the explorer self-test. Clone addresses in VERSIONS stay as they are, because the build needs them.
+
+The explorer listens on 127.0.0.1:8787. Do not bind it to a public address. testnet.januschain.xyz is a reverse proxy.

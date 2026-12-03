@@ -1,0 +1,14 @@
+[Unit]
+Description=Janus testnet explorer
+After=network.target
+
+[Service]
+User=janus
+Group=janus
+WorkingDirectory=/opt/janus/explorer
+ExecStart=/usr/bin/python3 /opt/janus/explorer/server.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

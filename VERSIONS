@@ -1,0 +1,20 @@
+# Pinned sources for the Janus testnet.
+# go-qrl v0.3.3 is the April 2026 Testnet V2 execution client (ML-DSA-87).
+# qrysm has no release tag after v0.2.2. The commit below is newer and updates
+# the testnet deposit root. v0.2.2 is too old to pair with go-qrl v0.3.3.
+# go-qrllib v0.11.0 is the crypto library. go-qrl vendors its own copy;
+# this checkout is here so the version is explicit.
+# The genesis generator commit is the public main checkout from 2026-08-22.
+# Its Docker tag qrl-genesis-generator-latest moves. Record the image id after the first pull.
+
+GO_QRL_URL=https://github.com/theQRL/go-qrl.git
+GO_QRL_REF=v0.3.3
+
+QRYSM_URL=https://github.com/theQRL/qrysm.git
+QRYSM_REF=e07a6007f4424aae030dd0e5a69f3d57e69dc677
+
+GO_QRLLIB_URL=https://github.com/theQRL/go-qrllib.git
+GO_QRLLIB_REF=v0.11.0
+
+GENESIS_URL=https://github.com/theQRL/qrl-genesis-generator.git
+GENESIS_REF=6a11fbcee762af14d188507f071d08ac5782fa69

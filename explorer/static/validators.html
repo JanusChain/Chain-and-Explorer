@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Validators — Janus</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/explorer.css">
+</head>
+<body data-page="validators">
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="/" aria-label="Janus explorer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-nav">
+        <a href="/">Blocks</a>
+        <a href="/validators" aria-current="page">Validators</a>
+      </nav>
+      <span class="nav-accent">Chain 36530</span>
+    </div>
+  </header>
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs">Janus explorer</p>
+        <h1>Who may <span class="grad">propose.</span></h1>
+        <p class="lede">Stake chooses who may write the block. A model may ask the signer to draft one. The signer holds the key. This page only reads the public list.</p>
+        <figure class="plate"><img src="/assets/art/janus-validators.jpg" alt="A hall of columns in blue, gold, and silver"></figure>
+        <form class="search" data-search>
+          <input name="q" type="search" placeholder="Block number, hash, or JAN address" aria-label="Search the chain" autocomplete="off">
+          <button class="btn solid" type="submit">Look up</button>
+        </form>
+        <p class="note" data-banner hidden></p>
+        <p class="note bad" data-error hidden></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="metrics" data-metrics></div>
+        <div data-validators></div>
+        <div class="essay">
+          <h2>What the list is saying</h2>
+          <p>Stake is the beacon’s effective balance, counted in gwei. One JANUS is 1,000,000,000 of those. A public key of 2,592 bytes is the ML-DSA-87 size used for validator signatures. The signature itself is 4,627 bytes. The explorer does not have those keys.</p>
+          <p>The private net was started with two genesis validators. If the table is empty, the execution blocks are still on the Blocks page. The consensus process speaks on 127.0.0.1 port 4000. This list needs the HTTP gateway, usually 127.0.0.1 port 3500. Leave both on this machine. Do not publish them.</p>
+          <p>Finality lags the head on purpose. A justified epoch and a finalized epoch are the beacon agreeing twice. A young chain, or a chain that was started late, can show a head that is ahead of the last finalized epoch.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Janus explorer. It reads the node. It does not hold keys.</span>
+      <span>The mind can propose. The signer keeps the key.</span>
+    </div>
+  </footer>
+  <script src="/js/explorer.js"></script>
+</body>
+</html>

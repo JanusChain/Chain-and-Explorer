@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Address — Janus</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/explorer.css">
+</head>
+<body data-page="address">
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="/" aria-label="Janus explorer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-nav">
+        <a href="/">Blocks</a>
+        <a href="/validators">Validators</a>
+      </nav>
+      <span class="nav-accent">Chain 36530</span>
+    </div>
+  </header>
+  <main id="content" class="detail">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Blocks</a> · Address</p>
+      <h1 data-title>Address</h1>
+      <figure class="plate"><img src="/assets/art/janus-network.jpg" alt="A blue and gold courtyard"></figure>
+        <form class="search" data-search>
+        <input name="q" type="search" placeholder="Block number, hash, or JAN address" aria-label="Search the chain" autocomplete="off">
+        <button class="btn solid" type="submit">Look up</button>
+      </form>
+      <p class="note" data-banner hidden></p>
+      <p class="note bad" data-error hidden></p>
+      <div class="stack" style="margin-top: 22px">
+        <div data-kv></div>
+        <div class="panel">
+          <h2>Transactions</h2>
+          <div data-txs></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Janus explorer. It reads the node. It does not hold keys.</span>
+      <span>JAN and 40 hex characters. Twenty bytes underneath.</span>
+    </div>
+  </footer>
+  <script src="/js/explorer.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Genesis only. This does not start a block-producing node.
+name: janus
+
+services:
+  genesis:
+    image: qrledger/qrysm:qrl-genesis-generator-latest
+    profiles: ["genesis"]
+    user: "${JANUS_UID:?set JANUS_UID}:${JANUS_GID:?set JANUS_GID}"
+    command: ["all"]
+    volumes:
+      - ./output:/data
+      - ./config/values.env:/config/values.env:ro
+    restart: "no"
