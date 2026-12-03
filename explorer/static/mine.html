@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ergon — Janus</title>
+  <meta name="description" content="Search the Janus ergon from the browser.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/explorer.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="/" aria-label="Janus explorer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-nav"><a href="/">Blocks</a><a href="/validators">Validators</a><a href="/holders">Holders</a><a href="/faucet">Faucet</a><a href="/apply">Apply</a><a href="/dashboard">Wallet</a><a href="/workshop">Contracts</a><a href="/mine" aria-current="page">Ergon</a></nav>
+      <span class="nav-accent">Chain 36530</span>
+    </div>
+  </header>
+<main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs">Chain 36530</p>
+        <h1>The ergon.</h1>
+        <p class="lede">Ergon is Greek. It means the work. Stake still picks who writes the block. This page searches for one hash. A guess does not use the spending key or the validator key, and it does not use the validator key. Chain 36530.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap stack">
+        <div class="metrics" data-ergon-stats>
+          <div class="metric"><strong data-ergon-mined>—</strong><span>Mined</span></div>
+          <div class="metric"><strong data-ergon-left>—</strong><span>Left to mint</span></div>
+          <div class="metric"><strong data-ergon-difficulty>—</strong><span>Difficulty</span></div>
+          <div class="metric"><strong data-ergon-finder>—</strong><span>Finder now</span></div>
+          <div class="metric"><strong data-ergon-validator>—</strong><span>Validator now</span></div>
+        </div>
+        <p class="empty" data-ergon-note>Reading the chain.</p>
+        <form class="panel form" data-mine>
+          <h2>Paid address</h2>
+          <label for="mine-address">JAN address</label>
+          <input id="mine-address" name="address" type="text" autocomplete="off" spellcheck="false" placeholder="JAN and 40 hex characters" data-mine-address>
+          <p class="empty">The address is inside the hash. Changing it later does not keep the answer.</p>
+          <div class="actions">
+            <button class="btn" type="button" data-mine-wallet>Connect the wallet</button>
+            <button class="btn solid" type="button" data-mine-start>Check, then search</button>
+            <button class="btn" type="button" data-mine-stop disabled>Stop</button>
+          </div>
+          <p class="mono" data-mine-rate>Waiting.</p>
+          <p class="mono" data-mine-work>Algorithm Keccak-256. Difficulty appears after the chain answers.</p>
+          <p class="mono" data-mine-pass hidden></p>
+          <p class="note" data-mine-status>One ergon is paid in the block being written, and only once. The first four years pay 17 JANUS to the finder and 3 to the validator who includes it. The prize is cut about in half every four years. A block with no ergon mints nothing.</p>
+        </form>
+        <div class="panel">
+          <h2>Paid to this address</h2>
+          <div data-mine-paid><p class="empty">Enter an address. Paid erga are listed by the block that created them.</p></div>
+        </div>
+        <div class="essay">
+          <h2>Who is paid, and when</h2>
+          <p>A block is written about every 10 seconds. Stake chooses the validator who may write it. The validator is not paid for an empty block. When the block includes an ergon, the finder receives 17 JANUS and that validator receives 3. Those amounts last the first four years, then fall by about half every four years. The payment is created in that block. It is not a second transfer later, and the same ergon cannot be paid again. The block number is its record.</p>
+          <p>A signed transaction is separate. Gas used, times the base fee, is burned. That part is destroyed. The tip goes to the fee recipient, which is the validator’s payee. The tip is not part of the 17 or the 3.</p>
+          <h2>The work</h2>
+          <p>The algorithm is Keccak-256. The hash covers the chain id, the slot, the parent block, the payout address, and a nonce. The address sits inside the hash, so it cannot be changed after a guess is found. Difficulty starts at 262,144. If erga land too easily, the next window gets harder. If blocks include none, it gets easier. One change can at most double the work, or cut it in half. More searchers do not mint more coins.</p>
+          <p>An address may search for 6 hours in a UTC day. A person check is required before the first guess. Many tabs share those 6 hours. A new address starts a new 6 hours. When the time is gone, that address waits until the next UTC day.</p>
+          <h2>Search from a computer</h2>
+          <p>This page uses one processor core. The program below uses the other cores of that computer. A graphics card does not run this page, and it does not run the program.</p>
+          <p>Do not edit <a href="/ergon.py">ergon.py</a>. Do not type the address or the pass into the file. If the file was already changed, download it again. The address and the pass go in the command, after the file name.</p>
+          <ol>
+            <li>Install Python 3 if the computer does not have it. On Windows, use the installer from python.org and turn on "Add python.exe to PATH". Close any old terminal after installing.</li>
+            <li>Download <a href="/ergon.py">ergon.py</a> and save it in a folder you can find. Leave the file as it was saved.</li>
+            <li>Open a terminal in that folder. On Windows, open the folder in File Explorer, click the address bar, type cmd, and press Enter. On Mac or Linux, open Terminal and use cd to enter the folder.</li>
+            <li>Install the hash library once. Paste this and press Enter.
+              <span class="mono">pip install pycryptodome</span>
+            </li>
+            <li>On this page, enter the JAN address that should be paid. Click "Check, then search" and finish the person check. A line appears that starts with "Search pass", then 32 characters. Copy those 32 characters only. That is the search pass. It is not the wallet passphrase.</li>
+            <li>Click Stop. This page and the computer program share the same 6 hours for that address on a UTC day. A search left running here uses that time.</li>
+            <li>In the terminal, run this. Replace the sample address and the sample pass. Do not change the file.
+              <span class="mono">python ergon.py --address JAN... --pass the-32-character-search-pass</span>
+              If Windows says python is not recognized, use py -3 in place of python. On Mac or Linux, use python3 if python is not found.
+            </li>
+            <li>Leave the window open. It prints "Searching with" and a number of cores. Press Ctrl+C to stop. When a block includes the ergon, the payment shows on this page under "Paid to this address".</li>
+          </ol>
+          <p>The wallet button asks the Chrome, Brave, or Firefox extension for its address. It does not ask the wallet to sign.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Janus explorer. It reads the node. It does not hold keys.</span>
+      <span>Chain 36530. Do not put real value on it.</span>
+    </div>
+  </footer>
+  <script src="/js/explorer.js"></script>
+  <script src="/js/mine.js"></script>
+</body>
+</html>

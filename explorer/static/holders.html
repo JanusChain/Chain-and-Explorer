@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Holders — Janus</title>
+  <meta name="description" content="Addresses on the Janus testnet that still hold a balance.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/explorer.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="/" aria-label="Janus explorer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-nav"><a href="/">Blocks</a><a href="/validators">Validators</a><a href="/holders" aria-current="page">Holders</a><a href="/faucet">Faucet</a><a href="/apply">Apply</a><a href="/dashboard">Wallet</a><a href="/workshop">Contracts</a><a href="/mine">Ergon</a></nav>
+      <span class="nav-accent">Chain 36530</span>
+    </div>
+  </header>
+<main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs">Chain 36530</p>
+        <h1>Holders</h1>
+        <p class="lede">Every account the node still holds, with a balance above zero. The list is read in the background and this page shows the saved copy.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="metrics two" data-holder-metrics></div>
+        <section class="sheet" style="margin-top: 16px"><div class="sheet-head"><h2>Balances</h2></div><div data-holders></div></section>
+        <div class="pager" data-holder-pager></div>
+        <p class="note" data-holder-note hidden></p>
+        <div class="essay">
+          <h2>What the count includes</h2>
+          <p>The wallet count is addresses with a balance above zero. The account count is every address this page could name, including one whose balance is now zero. The node stores each account under a hash of the address. When it does not keep the address beside that hash, this page uses the addresses named in stored blocks instead, then asks the node for each balance. A key that was never paid is not an account yet. Opening the page does not walk the chain again.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Janus explorer. It reads the node. It does not hold keys.</span>
+      <span>Chain 36530. Do not put real value on it.</span>
+    </div>
+  </footer>
+  <script src="/js/explorer.js"></script>
+  <script src="/js/holders.js"></script>
+</body>
+</html>

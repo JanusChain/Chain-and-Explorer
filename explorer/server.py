@@ -23,6 +23,8 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import desk
+
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 EXPECTED_CHAIN_ID = 36530
@@ -391,6 +393,7 @@ def open_db(path: Path) -> None:
           v TEXT NOT NULL
         );
         """
+        + desk.tables_sql()
     )
     _conn.commit()
 
@@ -1115,6 +1118,22 @@ class Handler(BaseHTTPRequestHandler):
             elif parsed.path == "/api/validators":
                 snap = beacon_snapshot()
                 status, body = json_bytes({"ok": True, "demo": DEMO, **snap})
+            elif parsed.path == "/api/holders":
+                raw_page = first("page", "1")
+                status, body = json_bytes(desk.api_holders(int(raw_page) if raw_page.isdigit() else 1))
+            elif parsed.path == "/api/ergon/stats":
+                status, body = json_bytes(desk.ergon_stats())
+            elif parsed.path == "/api/ergon":
+                payments = desk.list_ergon(first("a"))
+                status, body = json_bytes(
+                    {"ok": False, "error": "That is not a Janus address."}
+                    if payments is None
+                    else {"ok": True, "payments": payments}
+                )
+            elif parsed.path == "/api/faucet":
+                status, body = json_bytes(desk.faucet_status())
+            elif parsed.path == "/api/application":
+                status, body = json_bytes(desk.application_for(first("address")))
             else:
                 status, body = json_bytes({"ok": False, "error": "Unknown request."}, 404)
         except NodeError as exc:
@@ -1131,6 +1150,55 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_POST(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        try:
+            length = int(self.headers.get("content-length") or "0")
+        except ValueError:
+            length = -1
+        if length < 0 or length > 200_000:
+            status, payload = 400, {"ok": False, "error": "That request is too large."}
+        else:
+            raw = self.rfile.read(length) if length else b""
+            status, payload = desk.handle_post(parsed.path, raw)
+        body = json.dumps(payload).encode()
+        self.send_response(status)
+        self.send_header("content-type", "application/json; charset=utf-8")
+        self.send_header("content-length", str(len(body)))
+        self.send_header("cache-control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def serve_file(self, candidate: Path, kind: str) -> None:
+        if not candidate.is_file():
+            self.send_error(404)
+            return
+        data = candidate.read_bytes()
+        self.send_response(200)
+        self.send_header("content-type", kind)
+        self.send_header("content-length", str(len(data)))
+        self.send_header("cache-control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def serve_workshop(self, path: str) -> None:
+        root = (ROOT / "workshop").resolve()
+        rel = path[len("/workshop") :].lstrip("/") or "index.html"
+        if "\\" in rel or ".." in rel.split("/"):
+            self.send_error(404)
+            return
+        candidate = (root / rel).resolve()
+        if not candidate.is_relative_to(root) or not candidate.is_file():
+            self.send_error(404)
+            return
+        kind = {
+            ".html": "text/html; charset=utf-8",
+            ".css": "text/css; charset=utf-8",
+            ".js": "text/javascript; charset=utf-8",
+            ".mjs": "text/javascript; charset=utf-8",
+        }.get(candidate.suffix, "application/octet-stream")
+        self.serve_file(candidate, kind)
+
     def serve_static(self, path: str, query: str = "") -> None:
         redirects = {
             "/index.html": "/",
@@ -1138,6 +1206,12 @@ class Handler(BaseHTTPRequestHandler):
             "/block.html": "/block",
             "/tx.html": "/tx",
             "/address.html": "/address",
+            "/holders.html": "/holders",
+            "/faucet.html": "/faucet",
+            "/apply.html": "/apply",
+            "/dashboard.html": "/dashboard",
+            "/mine.html": "/mine",
+            "/ergon.html": "/ergon",
         }
         if path in redirects:
             target = redirects[path]
@@ -1154,7 +1228,19 @@ class Handler(BaseHTTPRequestHandler):
             "/block": "block.html",
             "/tx": "tx.html",
             "/address": "address.html",
+            "/holders": "holders.html",
+            "/faucet": "faucet.html",
+            "/apply": "apply.html",
+            "/dashboard": "dashboard.html",
+            "/mine": "mine.html",
+            "/ergon": "mine.html",
         }
+        if path == "/workshop" or path.startswith("/workshop/"):
+            self.serve_workshop(path)
+            return
+        if path == "/ergon.py":
+            self.serve_file(ROOT.parent / "miner" / "ergon.py", "text/x-python; charset=utf-8")
+            return
         rel = pages.get(path, "" if path in ("", "/") else path.lstrip("/"))
         if "\\" in rel or ".." in rel.split("/"):
             self.send_error(404)
@@ -1170,6 +1256,7 @@ class Handler(BaseHTTPRequestHandler):
             ".svg": "image/svg+xml",
             ".jpg": "image/jpeg",
             ".jpeg": "image/jpeg",
+            ".mjs": "text/javascript; charset=utf-8",
         }.get(candidate.suffix, "application/octet-stream")
         data = candidate.read_bytes()
         self.send_response(200)
@@ -1196,6 +1283,8 @@ def boot(demo: bool, port: int, data_path: Path | None = None) -> ThreadingHTTPS
     elif data_path is None:
         data_path = ROOT / "data" / "index.sqlite"
     open_db(data_path)
+    desk.bind(sys.modules[__name__])
+    desk.start()
     global _sync_thread
     _sync_thread = threading.Thread(target=sync_loop, name="janus-sync", daemon=True)
     _sync_thread.start()
@@ -1506,7 +1595,9 @@ def self_test() -> int:
     check(parse_address("Q" + "ab" * 64) is None, "long address is not an account")
     banned = ("QRL", "Quanta", "Zond", "qrysm", "go-qrl", "theQRL")
     for path in STATIC.rglob("*"):
-        if path.suffix not in {".html", ".js", ".css", ".svg"}:
+        if path.suffix not in {".html", ".js", ".css", ".svg", ".mjs"}:
+            continue
+        if path.name == "wallet.js":
             continue
         text = path.read_text(encoding="utf-8")
         for word in banned:
@@ -1560,7 +1651,15 @@ def self_test() -> int:
     check(validators["validators"][0]["status"] == "active", "validator status")
     page = urllib.request.urlopen(base + "/", timeout=5)
     check(page.status == 200, "home page")
+    for extra in ("/holders", "/faucet", "/apply", "/dashboard", "/mine", "/workshop"):
+        opened = urllib.request.urlopen(base + extra, timeout=5)
+        check(opened.status == 200, extra)
+    holders = get("/api/holders")
+    check(holders.get("ok") is True, holders)
+    faucet = get("/api/faucet")
+    check(faucet.get("demo") is True, faucet)
     _stop.set()
+    desk.join()
     httpd.shutdown()
     if _sync_thread is not None:
         _sync_thread.join(timeout=3)

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Apply — Janus</title>
+  <meta name="description" content="Ask for a yes or no before depositing validator stake.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/explorer.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="/" aria-label="Janus explorer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-nav"><a href="/">Blocks</a><a href="/validators">Validators</a><a href="/holders">Holders</a><a href="/faucet">Faucet</a><a href="/apply" aria-current="page">Apply</a><a href="/dashboard">Wallet</a><a href="/workshop">Contracts</a><a href="/mine">Ergon</a></nav>
+      <span class="nav-accent">Chain 36530</span>
+    </div>
+  </header>
+<main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs">Janus testnet</p>
+        <h1>Apply to validate.</h1>
+        <p class="lede">Ask for a yes or no. Approval does not send coins and does not put a key in the validator set. After a yes, the wallet Deposit tab spends 40,000 JANUS from the spending account you name here. Leave at least 20 JANUS in that wallet.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap apply-split">
+        <div class="apply-forms">
+          <form class="panel form" data-apply>
+            <h2>Application</h2>
+            <label for="apply-address">Spending address</label>
+            <input id="apply-address" type="text" autocomplete="off" spellcheck="false" placeholder="JAN and 40 hex characters" data-apply-address>
+            <label for="apply-runner">Who runs the validator</label>
+            <select id="apply-runner" data-apply-runner>
+              <option value="person">A person</option>
+              <option value="agent">An agent, through a signer on the operator's machine</option>
+            </select>
+            <label for="apply-note">Note</label>
+            <textarea id="apply-note" rows="3" maxlength="400" placeholder="Optional. No seeds, no passwords." data-apply-note></textarea>
+            <label for="apply-file">Public deposit file</label>
+            <input id="apply-file" type="file" accept="application/json,.json" data-apply-file>
+            <p class="empty">Upload deposit.json only. It is the public file. Do not upload a keystore, a seed, a word list, or a passphrase.</p>
+            <div class="actions">
+              <button class="btn solid" type="submit">Submit application</button>
+            </div>
+            <p class="note" data-apply-note-out hidden></p>
+          </form>
+          <form class="panel form" data-apply-status-form>
+            <h2>Check an address</h2>
+            <label for="apply-status-address">JAN address</label>
+            <input id="apply-status-address" type="text" autocomplete="off" spellcheck="false" placeholder="JAN and 40 hex characters" data-apply-status-address>
+            <div class="actions">
+              <button class="btn" type="submit">Check</button>
+            </div>
+            <p class="empty" data-apply-status>No address checked yet.</p>
+          </form>
+        </div>
+        <div class="essay apply-guide">
+          <h2>Two different keys</h2>
+          <p>A validator uses two secrets, and they are not interchangeable. The spending account is the Janus wallet: a 51-byte seed and a JAN address. That account pays the 40,000 JANUS deposit. The validator key is created on the machine that will sign duties. The key tool prints a seed and a 32-word list for that key. Write both on paper, then clear the terminal. That word list does not open the spending wallet, and the spending seed does not become the validator key.</p>
+          <h2>Where the files are</h2>
+          <p>Run the key tool on the node, in the folder where that node keeps its files. The <a href="https://januschain.xyz/protocol/node">node guide</a> has the exact lines. Tell it to write into a folder named <span class="mono">validator_keys</span>, and point the withdrawal address at your spending JAN address. Use one key. The fork must be <span class="mono">0x10000038</span>.</p>
+          <p>That folder then holds two files. The public one is named <span class="mono">deposit_data-</span> followed by a number. You turn that file into <span class="mono">deposit.json</span> with the short step in the node guide. <span class="mono">deposit.json</span> is what this form accepts. It contains the public key, the withdrawal credentials, and the deposit signature. It does not contain a seed.</p>
+          <p>The other file is named <span class="mono">keystore-</span> followed by a long id. That is the encrypted validator key. Next to the node, not inside the keystore, is <span class="mono">password.txt</span>: one line, the password that opens the keystore, readable only by you. Both stay on that machine.</p>
+          <h2>What to do with the keystore</h2>
+          <p>Leave the keystore where the tool wrote it until the deposit is in a block and your node is caught up with the explorer. Then copy only the keystore file into a <span class="mono">keys</span> folder on the same machine and import it into the validator program. The node guide has that import. The password file unlocks it. The validator program then signs duties and talks only to the beacon on that same computer, at <span class="mono">127.0.0.1:4000</span>. It does not connect to this website.</p>
+          <p>Run that keystore on one machine. Importing it a second time can sign the same duty twice. A missed turn leaves an empty slot, and an empty slot is safer than a double signature. After a reboot, start the same programs again. Do not create a second key, and do not initialize the chain data again.</p>
+          <p>Do not upload the keystore. Do not put it, <span class="mono">password.txt</span>, the seed, or the word list in the note, in a chat, or in <span class="mono">deposit.json</span>. An agent may help you draft a block. The keystore stays with the operator, and the signer on that machine is what signs.</p>
+          <h2>What you type here</h2>
+          <p>The spending address is the JAN account that will pay the deposit. It must already hold 40,020 JANUS: 40,000 for the stake and at least 20 left in the wallet. Say whether a person runs the node, or an agent does, through a signer on the operator's machine. The note is optional. The file button takes <span class="mono">deposit.json</span> only.</p>
+          <h2>After you submit</h2>
+          <p>The row stays pending until an operator approves or rejects it. A yes sends nothing. A no sends nothing. Open the <a href="/dashboard">wallet</a> for that address. The wallet says approved or rejected. The Deposit tab opens only after a yes.</p>
+          <p>Deposit sends 40,000 JANUS to <span class="mono">KAL4242424242424242424242424242424242424242</span> and attaches the same public deposit file. Do not use Send. A normal transfer to that contract is rejected, and the coins stay in the spending account. The beacon then queues the key. At most eight new validators become active in one epoch, about 80 seconds. Your public key appears on <a href="/validators">Validators</a> after the deposit is accepted. You still have to run the node. This page does not start it.</p>
+          <p>The deposit button stays off until this explorer can read a 20-byte deposit address from the published chain config. Approving an application does not invent that address.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Janus explorer. It reads the node. It does not hold keys.</span>
+      <span>Chain 36530. Do not put real value on it.</span>
+    </div>
+  </footer>
+  <script src="/js/explorer.js"></script>
+  <script src="/js/apply.js"></script>
+</body>
+</html>

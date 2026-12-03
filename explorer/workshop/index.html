@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Contracts — Janus</title>
+  <meta name="description" content="Write and compile a contract in the browser. Deploy it from the wallet.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/explorer.css">
+  <link rel="stylesheet" href="/workshop/workshop.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="/" aria-label="Janus explorer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-nav"><a href="/">Blocks</a><a href="/validators">Validators</a><a href="/holders">Holders</a><a href="/faucet">Faucet</a><a href="/apply">Apply</a><a href="/dashboard">Wallet</a><a href="/workshop" aria-current="page">Contracts</a><a href="/mine">Ergon</a></nav>
+      <span class="nav-accent">Chain 36530</span>
+    </div>
+  </header>
+<main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs">Chain 36530</p>
+        <h1>Write a contract. <span class="accent">Deploy it from the wallet.</span></h1>
+        <p class="lede">The editor and the Solidity compiler stay in this browser. The wallet signs the deploy. A deploy uses the spending key. A call that changes the contract spends another. A read does not.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="contract-grid">
+          <form class="panel form" id="editor-form">
+            <label for="source">Solidity</label>
+            <textarea class="editor" id="source" rows="22" spellcheck="false">// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Box {
+    uint256 public value;
+
+    event Stored(uint256 next);
+
+    function store(uint256 next) external {
+        value = next;
+        emit Stored(next);
+    }
+}
+</textarea>
+            <div class="fn-actions">
+              <button class="btn solid" id="compile" type="button">Compile</button>
+            </div>
+            <p class="note" id="status" hidden></p>
+          </form>
+          <div class="panel form">
+            <p class="note">Each deploy and each state-changing call uses the spending key. The wallet asks before it signs.</p>
+            <div class="fn-actions">
+              <button class="btn" id="connect" type="button">Connect wallet</button>
+            </div>
+            <p id="account">Not connected.</p>
+            <div id="deploy-fields"></div>
+            <div class="fn-actions">
+              <button class="btn solid" id="deploy" type="button" hidden>Deploy</button>
+            </div>
+            <label for="contract">Contract</label>
+            <input id="contract" spellcheck="false" autocomplete="off" placeholder="JAN address after deploy">
+            <div id="functions"></div>
+          </div>
+        </div>
+        <div class="essay">
+          <h2>What this page does</h2>
+          <p>Solidity 0.8.38 compiles in this browser. It is a separate program, loaded from the Solidity release files. The bytecode uses the Paris instruction set. This page is not a second chain, and it does not create its own accounts.</p>
+          <p>The wallet must be the Janus wallet for Chrome, Brave, or Firefox. It answers on chain 36530. Addresses are shown as JAN. A successful deploy, then a later call from this same page, is the proof that the chain accepted the bytecode.</p>
+          <p>The receipt and the logs are on the public testnet. Open the contract address in the explorer after it is mined. This page does not step through execution, because the public node does not offer traces.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Janus explorer. It reads the node. It does not hold keys.</span>
+      <span>Chain 36530. Do not put real value on it.</span>
+    </div>
+  </footer>
+  <script src="/js/explorer.js"></script>
+  <script type="module" src="/workshop/workshop.js"></script>
+</body>
+</html>

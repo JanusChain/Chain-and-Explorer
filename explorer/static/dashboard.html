@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Wallet — Janus</title>
+  <meta name="description" content="A Janus spending account in this browser. The seed is not uploaded.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/explorer.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="/" aria-label="Janus explorer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-nav"><a href="/">Blocks</a><a href="/validators">Validators</a><a href="/holders">Holders</a><a href="/faucet">Faucet</a><a href="/apply">Apply</a><a href="/dashboard" aria-current="page">Wallet</a><a href="/workshop">Contracts</a><a href="/mine">Ergon</a></nav>
+      <span class="nav-accent">Chain 36530</span>
+    </div>
+  </header>
+<main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs">Janus testnet</p>
+        <h1>Wallet.</h1>
+        <p class="lede">Create a wallet with a passphrase, or open one you already saved. The passphrase encrypts the wallet file in this browser. The seed is not uploaded. Refreshing the page forgets it.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="wallet-shell">
+          <aside class="panel wallet-side">
+            <p class="k">Wallet</p>
+            <button type="button" data-wallet-nav="create" aria-selected="true">New wallet</button>
+            <button type="button" data-wallet-nav="open">Open wallet</button>
+            <div data-wallet-side-open hidden>
+              <p class="k">This wallet</p>
+              <button type="button" data-wallet-tab="send">Send</button>
+              <button type="button" data-wallet-tab="write">Write</button>
+              <button type="button" data-wallet-tab="contract">Contract</button>
+              <button type="button" data-wallet-tab="call">Call</button>
+              <button type="button" data-wallet-tab="deposit">Deposit</button>
+              <button type="button" data-wallet-tab="receive">Receive</button>
+              <button type="button" data-wallet-tab="activity">Transfers</button>
+              <button type="button" data-wallet-nav="save">Save wallet file</button>
+              <button type="button" data-wallet-forget>Close wallet</button>
+            </div>
+            <p class="k">Explore</p>
+            <a class="side-link" href="/">Blocks</a>
+            <a class="side-link" href="/faucet">Faucet</a>
+          </aside>
+          <div class="wallet-main stack">
+            <div data-wallet-view="create">
+              <div class="wallet-grid">
+                <form class="panel form" data-wallet-create-form>
+                  <h2>Create wallet</h2>
+                  <label for="create-pass">Passphrase</label>
+                  <input id="create-pass" type="password" autocomplete="new-password" placeholder="Enter passphrase" data-wallet-create-pass>
+                  <label for="create-confirm">Confirm passphrase</label>
+                  <input id="create-confirm" type="password" autocomplete="new-password" placeholder="Confirm passphrase" data-wallet-create-confirm>
+                  <p class="empty">At least 8 characters, with 1 letter and 1 number.</p>
+                  <div class="actions">
+                    <button class="btn solid" type="submit" data-wallet-create>Create wallet</button>
+                  </div>
+                </form>
+                <aside class="panel note">
+                  <h2>Important</h2>
+                  <p>This passphrase encrypts the wallet file, including the address and the recovery seed. You need the file and the same passphrase to open the wallet later.</p>
+                  <p>The seed also opens the wallet on its own. A new wallet also shows a 36-word list for that same seed. Either one spends the coins. An older wallet still opens from its seed, and the word list appears once that wallet is open. Do not paste either into a chat. A 32-word validator phrase does not open this wallet.</p>
+                </aside>
+              </div>
+            </div>
+            <div data-wallet-view="open" hidden>
+              <div class="panel form">
+                <h2>Open wallet</h2>
+                <div class="tabs" role="tablist">
+                  <button class="btn" type="button" data-open-tab="file" aria-selected="true">Wallet file</button>
+                  <button class="btn" type="button" data-open-tab="seed">Seed or word list</button>
+                </div>
+                <div data-open-panel="file">
+                  <label class="file-row" for="wallet-file">
+                    <span class="btn">Choose file</span>
+                    <span data-wallet-file-name>No file chosen</span>
+                  </label>
+                  <input id="wallet-file" type="file" accept="application/json,.json" data-wallet-file>
+                  <label for="open-pass">Passphrase</label>
+                  <input id="open-pass" type="password" autocomplete="current-password" placeholder="Enter passphrase" data-wallet-open-pass>
+                  <p class="empty">The passphrase decrypts the wallet file. It stays in this browser.</p>
+                  <div class="actions">
+                    <button class="btn solid" type="button" data-wallet-unlock>Unlock wallet</button>
+                  </div>
+                </div>
+                <div data-open-panel="seed" hidden>
+                  <label for="import-seed">Recovery seed or word list</label>
+                  <textarea id="import-seed" rows="4" spellcheck="false" autocomplete="off" placeholder="0x seed, or 36 words" data-wallet-import-seed></textarea>
+                  <p class="empty">An older wallet still opens from its seed. A new wallet also opens from its 36-word list.</p>
+                  <div class="actions">
+                    <button class="btn solid" type="button" data-wallet-import>Open wallet</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div data-wallet-view="ready" hidden>
+              <div class="panel form">
+                <h2>Wallet created</h2>
+                <p>Download the encrypted file. Then write down the recovery seed or the 36-word list. Either one opens this wallet. This tab forgets both when you refresh.</p>
+                <p class="k">Address</p>
+                <p class="mono" data-wallet-ready-address></p>
+                <p class="k">Recovery seed</p>
+                <pre class="seed" data-wallet-ready-seed></pre>
+                <p class="k">Word list</p>
+                <pre class="seed" data-wallet-ready-phrase></pre>
+                <div class="actions">
+                  <button class="btn solid" type="button" data-wallet-download-ready>Download wallet file</button>
+                  <button class="btn" type="button" data-wallet-use>Use this wallet</button>
+                </div>
+              </div>
+            </div>
+            <div data-wallet-view="main" hidden>
+              <div class="panel form">
+                <p class="k">Balance</p>
+                <p class="balance" data-wallet-balance>…</p>
+                <p class="k">Address</p>
+                <p class="mono" data-wallet-address></p>
+                <p class="empty" data-wallet-application hidden></p>
+                <div class="actions">
+                  <button class="btn" type="button" data-wallet-copy>Copy address</button>
+                  <button class="btn" type="button" data-wallet-refresh>Refresh</button>
+                </div>
+              </div>
+              <div class="panel form" data-wallet-panel="send">
+                <h2>Send</h2>
+                <label for="send-to">To</label>
+                <input id="send-to" type="text" autocomplete="off" spellcheck="false" placeholder="JAN address" data-wallet-to>
+                <label for="send-amount">Amount in JANUS</label>
+                <input id="send-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="1" data-wallet-amount>
+                <div class="actions">
+                  <button class="btn" type="button" data-wallet-max>Use the spendable balance</button>
+                </div>
+                <p class="empty">The seed stays in this tab.</p>
+                <div class="actions">
+                  <button class="btn solid" type="button" data-wallet-send>Send</button>
+                </div>
+              </div>
+              <div class="panel form" data-wallet-panel="write" hidden>
+                <h2>Write a contract</h2>
+                <p>Solidity 0.8.26 compiles in this browser. The source stays here. One file, with no import lines. The compiler targets London.</p>
+                <label for="contract-source">Solidity</label>
+                <textarea id="contract-source" rows="14" spellcheck="false" autocomplete="off" data-wallet-source>// SPDX-License-Identifier: MIT
+pragma solidity 0.8.26;
+
+contract Note {
+    string public message;
+
+    function set(string calldata next) external {
+        message = next;
+    }
+}
+</textarea>
+                <p class="empty">A constructor that takes arguments cannot be published from this page. The seed stays in this tab. This is a testnet.</p>
+                <div class="actions">
+                  <button class="btn solid" type="button" data-wallet-compile>Compile</button>
+                </div>
+                <p class="empty" data-wallet-compile-status hidden></p>
+                <div data-wallet-compile-out hidden></div>
+                <p class="empty">Solidity 0.8.26 is <a href="/vendor/gpl-3.0.txt">GPL-3.0</a>. The JavaScript wrapper is <a href="/vendor/solc-js.MIT.txt">MIT</a>.</p>
+              </div>
+              <div class="panel form" data-wallet-panel="contract" hidden>
+                <h2>Publish a contract</h2>
+                <p>Paste bytecode, or compile it on Write and bring it here. The transaction has no recipient. The seed stays in this tab.</p>
+                <label for="contract-code">Bytecode</label>
+                <textarea id="contract-code" rows="6" spellcheck="false" autocomplete="off" placeholder="0x" data-wallet-bytecode></textarea>
+                <label for="contract-value">JANUS to send with it</label>
+                <input id="contract-value" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0" data-wallet-contract-value>
+                <p class="empty">Leave this at 0 unless creation should also send coins. The seed stays in this tab. This is a testnet.</p>
+                <div class="actions">
+                  <button class="btn solid" type="button" data-wallet-publish>Publish</button>
+                </div>
+              </div>
+              <div class="panel form" data-wallet-panel="call" hidden>
+                <h2>Call a contract</h2>
+                <p>Read asks the contract and does not spend a signature. Send spends one signature from this account.</p>
+                <label for="call-to">Contract</label>
+                <input id="call-to" type="text" autocomplete="off" spellcheck="false" placeholder="JAN address" data-wallet-call-to>
+                <label for="call-data">Call data</label>
+                <textarea id="call-data" rows="4" spellcheck="false" autocomplete="off" placeholder="0x" data-wallet-call-data></textarea>
+                <label for="call-value">JANUS to send</label>
+                <input id="call-value" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="0" data-wallet-call-value>
+                <p class="empty" data-wallet-call-result hidden></p>
+                <div class="actions">
+                  <button class="btn" type="button" data-wallet-read>Read</button>
+                  <button class="btn solid" type="button" data-wallet-call>Send call</button>
+                </div>
+              </div>
+              <div class="panel form" data-wallet-panel="deposit" hidden>
+                <h2>Deposit 40,000 JANUS</h2>
+                <p>This spends 40,000 JANUS from this spending account after the application is approved. Leave at least 20 JANUS in this wallet, so the account needs 40,020 JANUS before the button opens. It does not use the validator key. That key stays on the machine you run. Do not use Send.</p>
+                <p class="empty" data-wallet-deposit-status>Checking this address.</p>
+                <div class="actions" data-wallet-deposit-actions hidden>
+                  <button class="btn solid" type="button" data-wallet-deposit>Deposit</button>
+                </div>
+              </div>
+              <div class="panel form" data-wallet-panel="receive" hidden>
+                <h2>Receive</h2>
+                <p>Send this address to whoever is paying you. Test coins from the <a href="/faucet">faucet</a> arrive here.</p>
+                <p class="mono" data-wallet-receive></p>
+                <div class="actions">
+                  <button class="btn solid" type="button" data-wallet-copy>Copy address</button>
+                  <a class="btn" data-wallet-explorer href="/address">View on the explorer</a>
+                </div>
+              </div>
+              <div class="panel form" data-wallet-panel="activity" hidden>
+                <h2>Transfers</h2>
+                <div data-wallet-activity><p class="empty">No transfers stored yet.</p></div>
+              </div>
+              <details class="panel form">
+                <summary>Recovery seed and word list</summary>
+                <p>Anyone with the seed or the 36-word list can spend the coins. A wallet created before this list still uses the same seed. The words below are that seed written out, so you can write them down now. Do not paste either into a chat.</p>
+                <p class="k">Seed</p>
+                <pre class="seed" data-wallet-seed></pre>
+                <p class="k">Word list</p>
+                <pre class="seed" data-wallet-phrase></pre>
+              </details>
+            </div>
+            <div data-wallet-view="save" hidden>
+              <form class="panel form" data-wallet-save-form>
+                <h2>Save wallet file</h2>
+                <p>Choose a passphrase. The downloaded file stays encrypted until that passphrase opens it.</p>
+                <label for="save-pass">Passphrase</label>
+                <input id="save-pass" type="password" autocomplete="new-password" placeholder="Enter passphrase" data-wallet-save-pass>
+                <label for="save-confirm">Confirm passphrase</label>
+                <input id="save-confirm" type="password" autocomplete="new-password" placeholder="Confirm passphrase" data-wallet-save-confirm>
+                <p class="empty">At least 8 characters, with 1 letter and 1 number. Encrypting can take a few seconds.</p>
+                <div class="actions">
+                  <button class="btn solid" type="submit">Download wallet file</button>
+                </div>
+              </form>
+            </div>
+            <p class="note" data-wallet-note hidden></p>
+            <div class="essay">
+              <h2>What this account is</h2>
+              <p>It spends and receives JANUS on this testnet. It can also publish contract bytecode and call a contract. It is not the key that proposes blocks. A validator key is created on a machine you run, signed for fork version 0x10000038, and funded with a deposit of 40,000 JANUS. Leave that key off this page.</p>
+              <p>The signing code in this page has not been audited. Use it for this testnet only. Do not reuse the seed on any chain that holds something of value.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Janus explorer. It reads the node. It does not hold keys.</span>
+      <span>Chain 36530. Do not put real value on it.</span>
+    </div>
+  </footer>
+  <script src="/js/explorer.js"></script>
+  <script src="/js/wallet.js"></script>
+</body>
+</html>

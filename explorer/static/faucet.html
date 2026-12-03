@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Faucet — Janus</title>
+  <meta name="description" content="Test JANUS from the faucet. The node stays on this machine.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/explorer.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <header class="top">
+    <div class="nav-pill" data-nav-pill>
+      <a class="brand" href="/" aria-label="Janus explorer">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 27V15.2C5 9.2 9.6 4.5 16 4.5S27 9.2 27 15.2V27" stroke="currentColor" stroke-width="1.7"/><path d="M16 4.5v14" stroke="#e2b657" stroke-width="1.4"/><circle cx="11.2" cy="16" r="1.15" fill="currentColor"/><circle cx="20.8" cy="16" r="1.15" fill="#e2b657"/></svg>
+        JANUS
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-nav"><a href="/">Blocks</a><a href="/validators">Validators</a><a href="/holders">Holders</a><a href="/faucet" aria-current="page">Faucet</a><a href="/apply">Apply</a><a href="/dashboard">Wallet</a><a href="/workshop">Contracts</a><a href="/mine">Ergon</a></nav>
+      <span class="nav-accent">Chain 36530</span>
+    </div>
+  </header>
+<main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs">Janus testnet</p>
+        <h1>Test coins.</h1>
+        <p class="lede">These coins exist so you can try the chain. They are not money. Create a spending account in the <a href="/dashboard">wallet</a> first, then paste that address here.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap stack">
+        <div class="panel form">
+          <p class="k">Faucet balance</p>
+          <p class="balance" data-faucet-balance>…</p>
+          <p class="mono" data-faucet-address-line></p>
+          <p class="note" data-faucet-status>Checking the faucet.</p>
+        </div>
+        <form class="panel form" data-faucet>
+          <h2>Pay an address</h2>
+          <label for="faucet-address">JAN address</label>
+          <input id="faucet-address" name="address" type="text" autocomplete="off" spellcheck="false" placeholder="JAN and 40 hex characters" data-faucet-address>
+          <p class="empty">A person check runs when you press a button. It does not ask for a seed.</p>
+          <div class="actions">
+            <button class="btn solid" type="button" data-faucet-transfer>Send test coins</button>
+          </div>
+          <p class="empty" data-faucet-policy></p>
+          <p class="note" data-faucet-note hidden></p>
+        </form>
+        <div class="essay">
+          <h2>What this page does</h2>
+          <p data-faucet-explain>A claim pays 10 JANUS, once per address every 24 hours. The same address cannot be paid again until that time has passed, including a payment already on chain. The faucet also stops after 50 claims in a UTC day. The person check still runs on every claim.</p>
+          <p>This button does not pay a validator stake. Apply at <a href="/apply">Apply</a>. After a yes, deposit your own 40,000 JANUS from the wallet and leave at least 20 JANUS in that account. The spending account is still not a validator key.</p>
+          <p>The faucet key stays on this machine. This page sends your address. It does not ask for a seed.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Janus explorer. It reads the node. It does not hold keys.</span>
+      <span>Chain 36530. Do not put real value on it.</span>
+    </div>
+  </footer>
+  <script src="/js/explorer.js"></script>
+  <script src="/js/faucet.js"></script>
+</body>
+</html>
