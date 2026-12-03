@@ -24,6 +24,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import desk
+import janus_admin
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
@@ -394,6 +395,7 @@ def open_db(path: Path) -> None:
         );
         """
         + desk.tables_sql()
+        + janus_admin.gate_sql()
     )
     _conn.commit()
 
@@ -1134,6 +1136,19 @@ class Handler(BaseHTTPRequestHandler):
                 status, body = json_bytes(desk.faucet_status())
             elif parsed.path == "/api/application":
                 status, body = json_bytes(desk.application_for(first("address")))
+            elif parsed.path == "/api/admin/nonce":
+                status, body = json_bytes(janus_admin.issue_nonce())
+            elif parsed.path == "/api/admin/applications":
+                if not janus_admin.session_ok(janus_admin.cookie_token(self.headers.get("cookie"))):
+                    status, body = json_bytes({"ok": False, "error": "Sign in again."}, 401)
+                else:
+                    status, body = json_bytes(janus_admin.list_applications(db, _db_lock))
+            elif parsed.path == "/api/admin/gate":
+                if not janus_admin.session_ok(janus_admin.cookie_token(self.headers.get("cookie"))):
+                    status, body = json_bytes({"ok": False, "error": "Sign in again."}, 401)
+                else:
+                    state = janus_admin.gate_state(db, _db_lock)
+                    status, body = json_bytes({"ok": True, **state})
             else:
                 status, body = json_bytes({"ok": False, "error": "Unknown request."}, 404)
         except NodeError as exc:
@@ -1156,18 +1171,54 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("content-length") or "0")
         except ValueError:
             length = -1
+        extra_cookie = None
         if length < 0 or length > 200_000:
             status, payload = 400, {"ok": False, "error": "That request is too large."}
         else:
             raw = self.rfile.read(length) if length else b""
-            status, payload = desk.handle_post(parsed.path, raw)
+            status, payload, extra_cookie = self.admin_post(parsed.path, raw)
         body = json.dumps(payload).encode()
         self.send_response(status)
         self.send_header("content-type", "application/json; charset=utf-8")
         self.send_header("content-length", str(len(body)))
         self.send_header("cache-control", "no-store")
+        if extra_cookie:
+            self.send_header("set-cookie", extra_cookie)
         self.end_headers()
         self.wfile.write(body)
+
+    def admin_post(self, path: str, raw: bytes) -> tuple[int, dict, str | None]:
+        if path == "/api/admin/login":
+            incoming = desk.read_json(raw) or {}
+            status, payload, token = janus_admin.login(
+                incoming.get("address"), incoming.get("signature"), incoming.get("message")
+            )
+            cookie = None
+            if token:
+                cookie = f"janus_admin={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age={12 * 60 * 60}"
+            return status, payload, cookie
+        if path == "/api/admin/logout":
+            janus_admin.logout(janus_admin.cookie_token(self.headers.get("cookie")))
+            return 200, {"ok": True}, "janus_admin=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0"
+        if path in ("/api/admin/gate", "/api/admin/decision"):
+            if not janus_admin.session_ok(janus_admin.cookie_token(self.headers.get("cookie"))):
+                return 401, {"ok": False, "error": "Sign in again."}, None
+            incoming = desk.read_json(raw) or {}
+            if path == "/api/admin/gate":
+                status, payload = janus_admin.save_gate(db, _db_lock, incoming.get("closed"), incoming.get("message"))
+                return status, payload, None
+            status, payload = janus_admin.decide(db, _db_lock, incoming.get("id"), incoming.get("action"))
+            return status, payload, None
+        closed = janus_admin.gate_state(db, _db_lock)["closed"]
+        if closed and path in ("/api/faucet", "/api/apply", "/api/mine/open", "/api/mine/beat"):
+            return 200, {"ok": False, "error": "The testnet is closed."}, None
+        if closed and path == "/api/rpc":
+            incoming = desk.read_json(raw) or {}
+            method = incoming.get("method") if isinstance(incoming, dict) else ""
+            if method in ("qrl_sendRawTransaction", "qrl_submitWork"):
+                return 200, {"ok": False, "error": "The testnet is closed."}, None
+        status, payload = desk.handle_post(path, raw)
+        return status, payload, None
 
     def serve_file(self, candidate: Path, kind: str) -> None:
         if not candidate.is_file():
@@ -1212,6 +1263,7 @@ class Handler(BaseHTTPRequestHandler):
             "/dashboard.html": "/dashboard",
             "/mine.html": "/mine",
             "/ergon.html": "/ergon",
+            "/admin.html": "/admin",
         }
         if path in redirects:
             target = redirects[path]
@@ -1234,7 +1286,18 @@ class Handler(BaseHTTPRequestHandler):
             "/dashboard": "dashboard.html",
             "/mine": "mine.html",
             "/ergon": "mine.html",
+            "/admin": "admin.html",
         }
+        closed = janus_admin.gate_state(db, _db_lock)["closed"]
+        if closed and path != "/admin" and (path in pages or path == "/workshop" or path.startswith("/workshop/")):
+            body = janus_admin.closed_html(janus_admin.gate_state(db, _db_lock)["message"]).encode()
+            self.send_response(200)
+            self.send_header("content-type", "text/html; charset=utf-8")
+            self.send_header("content-length", str(len(body)))
+            self.send_header("cache-control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path == "/workshop" or path.startswith("/workshop/"):
             self.serve_workshop(path)
             return
@@ -1658,6 +1721,27 @@ def self_test() -> int:
     check(holders.get("ok") is True, holders)
     faucet = get("/api/faucet")
     check(faucet.get("demo") is True, faucet)
+    check(
+        janus_admin.admin_sign.keccak256(b"")
+        == bytes.fromhex("c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"),
+        "keccak",
+    )
+    signed = b"Sign in to the Janus explorer.\nabc"
+    owner = janus_admin.admin_sign.address_from_secret(99)
+    signature = janus_admin.admin_sign.sign_for_test(99, signed)
+    check(janus_admin.admin_sign.recover_address(signed, signature) == owner, "recover")
+    opened_admin = urllib.request.urlopen(base + "/admin", timeout=5)
+    check(b"Operator desk" in opened_admin.read(), "admin page")
+    janus_admin.save_gate(db, _db_lock, True, "Opening <later>.")
+    closed_home = urllib.request.urlopen(base + "/faucet", timeout=5)
+    closed_body = closed_home.read()
+    check(b"Testnet is closed" in closed_body, "closed screen")
+    check(b"Opening &lt;later&gt;." in closed_body, "closed message")
+    still_admin = urllib.request.urlopen(base + "/admin", timeout=5)
+    check(b"Operator desk" in still_admin.read(), "admin stays open")
+    janus_admin.save_gate(db, _db_lock, False, "")
+    reopened = urllib.request.urlopen(base + "/", timeout=5)
+    check(b"Testnet is closed" not in reopened.read(), "gate reopened")
     _stop.set()
     desk.join()
     httpd.shutdown()
