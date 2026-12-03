@@ -5,7 +5,9 @@
 # go-qrllib v0.11.0 is the crypto library. go-qrl vendors its own copy;
 # this checkout is here so the version is explicit.
 # The genesis generator commit is the public main checkout from 2026-08-22.
-# Its Docker tag qrl-genesis-generator-latest moves. Record the image id after the first pull.
+# That checkout writes 64-byte accounts. Script 05 copies scripts/genesis_gqrl_20byte.py
+# over its execution writer so genesis matches the 20-byte node.
+# Its Docker tag qrl-genesis-generator-latest moves. Record the image id after the first build.
 
 GO_QRL_URL=https://github.com/theQRL/go-qrl.git
 GO_QRL_REF=v0.3.3

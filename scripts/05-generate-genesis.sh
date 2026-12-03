@@ -15,19 +15,20 @@ fi
 
 install -d -m 0755 "$ROOT/output"
 meta="$ROOT/output/metadata"
-if [[ -s "$meta/genesis.json" && ! -s "$meta/genesis.ssz" ]]; then
-  mapfile -t deposits < <(find "$meta/validator_keys" -type f -name '*deposit_data*' | sort)
-  if [[ ${#deposits[@]} -eq 1 ]]; then
-    echo "Execution genesis and one deposit file are already written."
-    echo "Do not run this image again. A second run would add another deposit file."
-    echo "Next: bash scripts/06-build-clients.sh"
-    exit 0
-  fi
+if [[ -s "$meta/genesis.ssz" ]]; then
+  echo "Genesis is already written."
+  echo "Next: bash scripts/06-build-clients.sh"
+  exit 0
+fi
+if [[ -e "$meta/genesis.json" || -d "$meta/validator_keys" ]]; then
+  die "output/metadata is from an unfinished run. Remove it and run this script again: rm -rf output"
 fi
 gen="$ROOT/src/qrl-genesis-generator"
 if [[ ! -f "$gen/Dockerfile" ]]; then
   die "Run scripts/01-clone-sources.sh first."
 fi
+# The pinned generator writes 64-byte accounts. This chain's node still uses 20-byte accounts.
+cp "$ROOT/scripts/genesis_gqrl_20byte.py" "$gen/apps/el-gen/genesis_gqrl.py"
 # A raw commit is not always available through a shallow fetch.
 sed -i 's|git -C /qrysm fetch --depth 1 origin|git -C /qrysm fetch origin|' "$gen/Dockerfile"
 
